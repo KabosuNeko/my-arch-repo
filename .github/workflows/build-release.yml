@@ -82,6 +82,12 @@ jobs:
           sed -i 's/^PKGDEST=/#PKGDEST=/g' /etc/makepkg.conf
           sed -i 's/^LOGDEST=/#LOGDEST=/g' /etc/makepkg.conf
           sed -i 's/^PACKAGECARCH=/#PACKAGECARCH=/g' /etc/makepkg.conf
+          echo 'PACKAGER="KabosuNeko"' >> /etc/makepkg.conf
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
 
       - name: Configure pacman options and custom repository
         env:
@@ -100,19 +106,17 @@ jobs:
           rm -f "$tmp"
 
           if gh release view "$RELEASE_TAG" --repo "${{ github.repository }}" --json assets -q '.assets[].name' | grep -qx "${REPO_DB_NAME}.db"; then
+          pacman-key --init
+          pacman-key --add "$REPO_DB_NAME.asc"
+          pacman-key --lsign-key "$(gpg --show-keys --with-colons "$REPO_DB_NAME.asc" | awk -F: '/^fpr/{print $10; exit}')"
           {
             echo ""
             echo [$REPO_DB_NAME]
-            echo SigLevel = Optional TrustAll
+            echo SigLevel = Required DatabaseOptional
             echo "Server = https://github.com/${{ github.repository }}/releases/download/$RELEASE_TAG"
           } >> /etc/pacman.conf
           fi
           pacman -Sy
-
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
 
       - name: Fix workspace ownership for build user
         run: chown -R builder:builder "$GITHUB_WORKSPACE"
@@ -297,6 +301,7 @@ jobs:
         id: generate
         env:
           GH_TOKEN: ${{ github.token }}
+          GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
         run: |
           set -euo pipefail
           cd output
@@ -342,7 +347,14 @@ jobs:
           echo "Generating clean database from active packages only."
           repo-add "${REPO_DB_NAME}.db.tar.gz" "${pkgs[@]}"
 
-          # Drift: asset .pkg.tar.zst trên Release phải khớp đúng tập file trong output/.
+          # Chỉ ký gói, không ký database: CDN của GitHub có thể trả .db cũ kèm .db.sig mới, làm pacman -Sy lỗi.
+          gpg --batch --import <<< "$GPG_SIGNING_KEY"
+          for pkg_file in "${pkgs[@]}"; do
+            gpg --batch --yes --detach-sign --no-armor "$pkg_file"
+          done
+          assets=( "${pkgs[@]}" "${pkgs[@]/%/.sig}" )
+
+          # Drift: gói và chữ ký trên Release phải khớp đúng tập file trong output/.
           compute_repo_drift() {
             local -A have=() rel=()
             local name asset
@@ -353,7 +365,7 @@ jobs:
             done
             while IFS= read -r asset; do
               [[ -n "$asset" ]] || continue
-              [[ "$asset" == *.pkg.tar.zst ]] || continue
+              [[ "$asset" == *.pkg.tar.zst || "$asset" == *.pkg.tar.zst.sig ]] || continue
               rel["$asset"]=1
               if [[ -z "${have[$asset]:-}" ]]; then
                 STALE_ASSETS+=("$asset")
@@ -372,7 +384,7 @@ jobs:
 
           release_assets=""
           if release_assets=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null); then
-            compute_repo_drift "${pkgs[@]}" <<< "$release_assets"
+            compute_repo_drift "${assets[@]}" <<< "$release_assets"
           else
             echo "::warning::Release '$RELEASE_TAG' cannot be read; forcing a publish so it is created or repaired."
             REPO_DRIFT=true
@@ -384,7 +396,7 @@ jobs:
             kept_protected=()
             deletable=()
             for asset in "${STALE_ASSETS[@]}"; do
-              if [[ -n "${PROTECTED[$asset]:-}" || -n "${PROTECTED["*"]:-}" ]]; then
+              if [[ -n "${PROTECTED[${asset%.sig}]:-}" || -n "${PROTECTED["*"]:-}" ]]; then
                 kept_protected+=("$asset")
               else
                 deletable+=("$asset")
@@ -460,7 +472,7 @@ jobs:
               --notes "Auto-built pacman repository."
           fi
 
-          pkg_assets=( output/*.pkg.tar.zst )
+          pkg_assets=( output/*.pkg.tar.zst output/*.pkg.tar.zst.sig )
           if (( ${#pkg_assets[@]} == 0 )); then
             echo "::error::No package files in output/; refusing to publish."
             exit 1
