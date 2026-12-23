@@ -5,7 +5,7 @@ local:sudachi-git
 yuzufox-git
 
 # Gói AUR đang dùng trên máy. Ghi pkgbase, không phải tên gói con.
-equicord-openasar
+local:equicord-openasar
 fcitx5-lotus-bin
 python-pywal16
 python-pywalfox

@@ -80,6 +80,9 @@ prepare() {
     pushd equicord-source
         _ensure_local_nvm
         nvm install --lts
+        # Upstream bumps pnpm in package.json without the lockfile, which --frozen-lockfile rejects
+        local pnpm_ver=$(awk '/^ *packageManagerDependencies:/{f=1} f && $1=="version:"{print $2; exit}' pnpm-lock.yaml)
+        [[ -z $pnpm_ver ]] || sed -i "s|\"packageManager\": \"pnpm@[^\"]*\"|\"packageManager\": \"pnpm@$pnpm_ver\"|" package.json
         pnpm install --frozen-lockfile
 
         sed -i \
