@@ -7,7 +7,6 @@ OPENASAR_HASH="INSERT_OPENASAR_HASH_HERE"
 EQUICORD_HASH="INSERT_EQUICORD_HASH_HERE"
 
 CHANNEL=stable
-DOWNLOAD=https://updates.discord.com/
 DIR=discord
 EXE=Discord
 BOOTSTRAP_SUFFIX=equicord/updater_bootstrap
@@ -26,9 +25,9 @@ if [ ! -x "$discord_host" ]; then
         exit 1
     fi
     if [ -t 1 ]; then
-        zenity=--no-zenity
+        no_gui=--no-gui
     else
-        zenity=--zenity
+        no_gui=
     fi
     bootstrap=/usr/share/$BOOTSTRAP_SUFFIX
     if [ ! -x "$bootstrap" ]; then
@@ -38,7 +37,7 @@ if [ ! -x "$discord_host" ]; then
         fi
     fi
 
-    app_dir=$("$bootstrap" $zenity "$config_home/$DIR" $CHANNEL "$DOWNLOAD")
+    app_dir=$("$bootstrap" $no_gui "$config_home/$DIR" $CHANNEL)
     if [ "$?" = "0" ]; then
         echo "Bootstrap complete"
         ln -fs "$config_home/$DIR/$app_dir/$EXE" "$discord_host"
@@ -49,7 +48,7 @@ if [ ! -x "$discord_host" ]; then
     fi
 fi
 
-RESOURCES="$(dirname "$(readlink "$discord_host")")/resources"
+RESOURCES="$(dirname "$(readlink -f "$discord_host")")/resources"
 (
     cd "$RESOURCES" || {
         echo "Error: Could not enter directory [$RESOURCES]"
