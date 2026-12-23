@@ -10,6 +10,7 @@ python-pywal16
 python-pywalfox
 reversal-icon-theme-git
 stremio
+stremio-linux-shell
 yay-bin
 
 # Giữ lại từ repo gốc
