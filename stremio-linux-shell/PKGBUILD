@@ -2,7 +2,7 @@
 pkgname=stremio-linux-shell
 epoch=1
 pkgver=1.3.1
-pkgrel=1
+pkgrel=2
 _serverver=4.23.0
 pkgdesc="A native Linux client for Stremio"
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.t
     'stremio.sh')
 sha256sums=('59892d2a1446aa4ab5708be2801b6f938e9880a96e60f5239223b637a8ecf1ab'
     '0a69dfdac6e08845bac3c33fe89c25f14c8c299d8f2bb2744576495a60dc43e8'
-    'ebaa519b944b4524284b252430dd822f579e0db5b0a52d1decd9c4b0788075b7')
+    'e80bba7ed5a643ce31309ad8e4de5d04cf16531a326c74d66b4bd52c3871a13a')
 
 prepare() {
     cd "$srcdir/$pkgname-${pkgver//_/-}"
