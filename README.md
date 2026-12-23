@@ -10,19 +10,11 @@ Gói được build cho `x86-64-v3` trên thư viện của CachyOS, nên dùng 
 
 ## Dùng repo
 
-Thêm khóa ký gói (chỉ làm một lần):
-
-```bash
-curl -fLO https://raw.githubusercontent.com/KabosuNeko/my-arch-repo/main/kabosu.asc
-sudo pacman-key --add kabosu.asc
-sudo pacman-key --lsign-key 50B367F497B8EADF20A930094F1B9C2631E3479C
-```
-
 Thêm vào cuối `/etc/pacman.conf`:
 
 ```ini
 [kabosu]
-SigLevel = Required DatabaseOptional
+SigLevel = Optional TrustAll
 Server = https://github.com/KabosuNeko/my-arch-repo/releases/download/repository
 ```
 
@@ -32,7 +24,7 @@ Rồi cài gói:
 sudo pacman -Syu yay-bin
 ```
 
-Mỗi gói được ký GPG, pacman từ chối gói bị sửa hoặc không có chữ ký. Khóa bí mật nằm trong GitHub Secrets của repo, nên chỉ thêm repo nếu bạn tin tài khoản GitHub này. Database không được ký.
+Gói không được ký GPG. `TrustAll` nghĩa là pacman tin mọi thứ trong Release này, nên chỉ thêm repo nếu bạn tin tài khoản GitHub này.
 
 ## Thêm hoặc bỏ gói
 
