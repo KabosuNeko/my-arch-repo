@@ -1,7 +1,7 @@
 pkgbase = stremio-linux-shell
 	pkgdesc = A native Linux client for Stremio
 	pkgver = 1.3.1
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://github.com/Stremio/stremio-linux-shell
 	arch = x86_64
@@ -16,6 +16,7 @@ pkgbase = stremio-linux-shell
 	depends = libayatana-appindicator
 	depends = nodejs
 	depends = mesa-utils
+	depends = libxss
 	optdepends = xdg-desktop-portal-impl: enabling background mode & opening URLs
 	optdepends = stremio-web: use locally self-hosted web client instead of the default web.stremio.com
 	provides = stremio
@@ -23,8 +24,10 @@ pkgbase = stremio-linux-shell
 	source = stremio-linux-shell-1.3.1.tar.gz::https://github.com/Stremio/stremio-linux-shell/archive/refs/tags/v1.3.1.tar.gz
 	source = stremio-server-v4.23.0.js::https://dl.strem.io/server/v4.23.0/desktop/server.js
 	source = stremio.sh
+	source = x11-inhibit.patch
 	sha256sums = 59892d2a1446aa4ab5708be2801b6f938e9880a96e60f5239223b637a8ecf1ab
 	sha256sums = 0a69dfdac6e08845bac3c33fe89c25f14c8c299d8f2bb2744576495a60dc43e8
 	sha256sums = e80bba7ed5a643ce31309ad8e4de5d04cf16531a326c74d66b4bd52c3871a13a
+	sha256sums = 2d3debf0938e1c2a222feddaffc951c1da1e851442cab776c280a21782811599
 
 pkgname = stremio-linux-shell

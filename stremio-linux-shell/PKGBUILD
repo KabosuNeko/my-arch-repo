@@ -2,7 +2,7 @@
 pkgname=stremio-linux-shell
 epoch=1
 pkgver=1.3.1
-pkgrel=2
+pkgrel=3
 _serverver=4.23.0
 pkgdesc="A native Linux client for Stremio"
 arch=('x86_64')
@@ -18,6 +18,7 @@ depends=(
     'libayatana-appindicator'
     'nodejs'
     'mesa-utils'
+    'libxss'
 )
 makedepends=('cargo')
 optdepends=(
@@ -28,13 +29,18 @@ provides=('stremio')
 conflicts=('stremio')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.tar.gz"
     "stremio-server-v${_serverver}.js::https://dl.strem.io/server/v${_serverver}/desktop/server.js"
-    'stremio.sh')
+    'stremio.sh'
+    'x11-inhibit.patch')
 sha256sums=('59892d2a1446aa4ab5708be2801b6f938e9880a96e60f5239223b637a8ecf1ab'
     '0a69dfdac6e08845bac3c33fe89c25f14c8c299d8f2bb2744576495a60dc43e8'
-    'e80bba7ed5a643ce31309ad8e4de5d04cf16531a326c74d66b4bd52c3871a13a')
+    'e80bba7ed5a643ce31309ad8e4de5d04cf16531a326c74d66b4bd52c3871a13a'
+    '2d3debf0938e1c2a222feddaffc951c1da1e851442cab776c280a21782811599')
 
 prepare() {
     cd "$srcdir/$pkgname-${pkgver//_/-}"
+
+    # Keep the screen on during playback on X11: https://github.com/Stremio/stremio-linux-shell/pull/208
+    patch -Np1 -i "$srcdir/x11-inhibit.patch"
 
     install -m644 "$srcdir/stremio-server-v${_serverver}.js" data/server.js
 
