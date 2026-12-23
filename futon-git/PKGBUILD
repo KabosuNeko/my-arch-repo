@@ -1,0 +1,32 @@
+pkgname=futon-git
+pkgver=1.4.0.r0.g0dff93d
+pkgrel=1
+pkgdesc="TUI manga reader"
+arch=('x86_64' 'aarch64')
+url="https://github.com/KabosuNeko/Futon"
+license=('MIT')
+provides=('futon')
+conflicts=('futon' 'futon-bin')
+makedepends=('git' 'go')
+source=("git+https://github.com/KabosuNeko/Futon.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd Futon
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+    cd Futon
+    export CGO_ENABLED=0
+    # No version stamp: a "dev" build skips the in-app updater, which would install outside pacman.
+    go build -trimpath -ldflags="-s -w" -o futon ./cmd/futon
+}
+
+package() {
+    cd Futon
+    install -Dm755 futon "$pkgdir/usr/bin/futon"
+    install -Dm644 assets/futon.desktop "$pkgdir/usr/share/applications/futon.desktop"
+    install -Dm644 assets/futon.png "$pkgdir/usr/share/pixmaps/futon.png"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

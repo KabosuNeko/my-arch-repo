@@ -1,68 +1,19 @@
-#####
-# AUR packages
-all-contributors-cli
-anpan-git
-awesome-luajit-git
-beautyline
-catppuccin-fcitx5-git
-catppuccin-obs-theme-git
-coccoc-browser-stable
-deckcraft
-electron22-bin
-elyprismlauncher
-equicord-openasar
-fcitx5-lotus-git
-filmcraft
-gridcraft
-icu74
-ksuperkey
-lib32-nvidia-utils
-localsend
-lua-pam-git
-luajit-lgi
-magika
-msi-ec-dkms-git
-networkmanager-iwd
-nmtui-go
-nvidia-utils
-obs-pipewire-audio-capture
-omp-bun
-onlyoffice
-pacman
-paru
-pdfcraft
-physlock
-picom-nhktmdzhg-git
-pvpn-go
-pwvucontrol
-pyrefly
-rate-mirrors
-rhythmbox-plugin-tray-icon
-ripdrag
-rscode
-rscode-marketplace
-rustdesk
-scx-manager
-snapper-rollback
-soundcraft
-ttf-ms-win11-base
-ttf-vietnamese-tcvn3
-ttf-vietnamese-vni
-ventoy
-vscodium
-wordcraft
-xclicker
-xmousepasteblock
+# Dự án của mình
+local:anpan-git
+local:futon-git
+local:sudachi-git
 yuzufox-git
+
+# Gói AUR đang dùng trên máy. Ghi pkgbase, không phải tên gói con.
+fcitx5-lotus-bin
+python-pywal16
+python-pywalfox
+reversal-icon-theme-git
+stremio
+yay-bin
+
+# Giữ lại từ repo gốc
+ripdrag
 zalo-for-linux-git
 
-#####
-# Xlibre packages
-xlibre-xserver
-xlibre-input-libinput
-
-#####
-# Local packages
-local:linux-nanoka
-local:mcontrolcenter-git
-local:opendoas-cpp-git
+# Gói tự viết PKGBUILD trong repo này: thêm dòng local:<tên thư mục>

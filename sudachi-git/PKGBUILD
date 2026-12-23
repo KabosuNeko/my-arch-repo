@@ -1,0 +1,32 @@
+pkgname=sudachi-git
+pkgver=r59.1d72b5c
+pkgrel=1
+pkgdesc="TUI Vietnamese-subtitled movie, TV and anime player"
+arch=('any')
+url="https://github.com/KabosuNeko/Sudachi"
+license=('MIT')
+# The AUR package "sudachi" is an unrelated program with the same binary name.
+conflicts=('sudachi')
+depends=('bash' 'curl' 'fzf>=0.60' 'jq' 'mpv')
+makedepends=('git')
+optdepends=(
+    'yt-dlp: downloads'
+    'chafa: posters in the terminal'
+    'imagemagick: posters in the terminal'
+    'python: NguonC source'
+    'libnotify: desktop notifications'
+    'vlc: alternative player'
+)
+source=("git+https://github.com/KabosuNeko/Sudachi.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd Sudachi
+    printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+package() {
+    cd Sudachi
+    install -Dm755 sudachi.sh "$pkgdir/usr/bin/sudachi"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

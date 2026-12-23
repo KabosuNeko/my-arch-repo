@@ -1,4 +1,0 @@
-[rscode]
-source = "git"
-git = "https://github.com/rokartur/rscode.git"
-prefix = "v"

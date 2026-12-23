@@ -1,0 +1,24 @@
+pkgbase = sudachi-git
+	pkgdesc = TUI Vietnamese-subtitled movie, TV and anime player
+	pkgver = r59.1d72b5c
+	pkgrel = 1
+	url = https://github.com/KabosuNeko/Sudachi
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = bash
+	depends = curl
+	depends = fzf>=0.60
+	depends = jq
+	depends = mpv
+	optdepends = yt-dlp: downloads
+	optdepends = chafa: posters in the terminal
+	optdepends = imagemagick: posters in the terminal
+	optdepends = python: NguonC source
+	optdepends = libnotify: desktop notifications
+	optdepends = vlc: alternative player
+	conflicts = sudachi
+	source = git+https://github.com/KabosuNeko/Sudachi.git
+	sha256sums = SKIP
+
+pkgname = sudachi-git

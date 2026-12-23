@@ -2,7 +2,7 @@ name: Build and Publish Arch Repository
 
 on:
   schedule:
-    - cron: '15 * * * *'
+    - cron: '15 4 * * *'
   push:
     branches: [main]
     paths-ignore:
@@ -20,7 +20,7 @@ concurrency:
 
 env:
   RELEASE_TAG: repository
-  REPO_DB_NAME: nanoka
+  REPO_DB_NAME: kabosu
 
 jobs:
   prepare:
@@ -178,10 +178,6 @@ jobs:
           if [[ "$NEEDS_BUILD" == "false" ]]; then
             echo "$PKG" > output/status-skipped-$PKG.txt
           else
-            echo "Updating checksums for $PKG..."
-            if ! sudo -u builder bash -lc "cd '$GITHUB_WORKSPACE/$PKG' && updpkgsums"; then
-              echo "::warning::updpkgsums failed for $PKG; proceeding with existing checksums."
-            fi
             echo "Building $PKG with paru"
             ASSUME_PKGS=$(sudo -u builder bash -lc "cd '$GITHUB_WORKSPACE/$PKG' && source PKGBUILD && echo \${pkgname[@]}")
             ASSUME_ARGS=""

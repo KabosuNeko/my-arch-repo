@@ -1,7 +1,7 @@
 pkgname=anpan-git
-pkgver=0.4.0.r6.g88dd31e
+pkgver=1.1.0.r0.gc6fe39f
 pkgrel=1
-pkgdesc="Feed a link, bake a file — minimal terminal downloader (VCS latest)"
+pkgdesc="Minimal terminal downloader for media, files and torrents"
 arch=('x86_64' 'aarch64')
 url="https://github.com/KabosuNeko/anpan"
 license=('MIT')
@@ -9,15 +9,16 @@ provides=('anpan')
 conflicts=('anpan' 'anpan-bin')
 makedepends=('git' 'go')
 optdepends=(
-    'aria2: for multi-connection acceleration, creator archives, and BitTorrent'
-    'ffmpeg: for media multiplexing and audio extraction'
+    'aria2: torrents, creator archives and multi-connection downloads'
+    'ffmpeg: merging and audio extraction'
+    'libnotify: desktop notifications'
 )
 source=("git+https://github.com/KabosuNeko/anpan.git")
 sha256sums=('SKIP')
 
 pkgver() {
     cd anpan
-    git describe --long --tags --always | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
@@ -28,8 +29,8 @@ build() {
 
 package() {
     cd anpan
-    install -Dm755 anpan "${pkgdir}/usr/bin/anpan"
-    if [ -f "LICENSE" ]; then
-        install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    fi
+    install -Dm755 anpan "$pkgdir/usr/bin/anpan"
+    install -Dm644 assets/anpan.desktop "$pkgdir/usr/share/applications/anpan.desktop"
+    install -Dm644 assets/anpan.png "$pkgdir/usr/share/pixmaps/anpan.png"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
