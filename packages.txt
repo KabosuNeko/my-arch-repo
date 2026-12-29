@@ -11,6 +11,8 @@ python-pywal16
 python-pywalfox
 reversal-icon-theme-git
 local:stremio-linux-shell
+wordcraft-bin
+deckcraft-bin
 yay-bin
 
 # Giữ lại từ repo gốc
