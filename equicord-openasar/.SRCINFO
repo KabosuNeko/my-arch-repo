@@ -7,6 +7,7 @@ pkgbase = equicord-openasar
 	license = custom
 	makedepends = git
 	makedepends = nvm
+	makedepends = libatomic
 	makedepends = pnpm
 	makedepends = wget
 	makedepends = asar
